@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nadia New Year Surprise</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: #160d2b;
+    color: white;
+    overflow-x: hidden;
+}
+
+.background {
+    min-height: 100vh;
+    background:
+    radial-gradient(circle at top, #63336f, transparent 45%),
+    linear-gradient(135deg, #160d2b, #32123e, #160d2b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+    radial-gradient(white 1px, transparent 1px);
+    background-size: 55px 55px;
+    opacity: .3;
+    pointer-events: none;
+}
+
+.balloon-area {
+    position: absolute;
+    bottom: -150px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+}
+
+.balloon {
+    width: 65px;
+    height: 85px;
+    border-radius: 50%;
+    position: relative;
+    animation: rise 10s linear infinite;
+    box-shadow: inset -10px -8px 15px rgba(0,0,0,.2);
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 100px;
+    background: #ffffff80;
+    top: 85px;
+    left: 32px;
+}
+
+.balloon:nth-child(1) {
+    background: #fa77b8;
+    animation-delay: 0s;
+}
+
+.balloon:nth-child(2) {
+    background: #b58aff;
+    animation-delay: 2s;
+}
+
+.balloon:nth-child(3) {
+    background: #ffd477;
+    animation-delay: 4s;
+}
+
+.balloon:nth-child(4) {
+    background: #75dcd5;
+    animation-delay: 1s;
+}
+
+.balloon:nth-child(5) {
+    background: #ff91a8;
+    animation-delay: 3s;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        transform: translateY(-120vh) rotate(25deg);
+    }
+}
+
+.welcome {
+    text-align: center;
+    z-index: 2;
+    width: 100%;
+    max-width: 650px;
+    padding: 40px 20px;
+    animation: fadeIn 1.5s ease;
+}
+
+.small-title {
+    color: #ffd98b;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.welcome h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    color: #fff0d2;
+    text-shadow: 0 0 25px #f7a8d8;
+    margin-bottom: 18px;
+}
+
+.welcome p {
+    color: #e7c9ed;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.open-btn {
+    margin-top: 35px;
+    padding: 17px 38px;
+    border: 1px solid #ffe3a0;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #e8b75c, #f7d994);
+    color: #361a42;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 25px #e8b75c80;
+    transition: .3s;
+}
+
+.open-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px #ffd477;
+}
+
+.sparkle {
+    font-size: 35px;
+    margin-bottom: 20px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { opacity: .5; transform: scale(.9); }
+    to { opacity: 1; transform: scale(1.15); }
+}
+
+.card {
+    display: none;
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 650px;
+    padding: 12px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #f9d8e8, #fff0d2, #e9d6ff);
+    box-shadow: 0 0 55px #f5a4d5a0;
+    animation: reveal 1s ease;
+}
+
+.card-inner {
+    border: 2px solid #c99a52;
+    border-radius: 19px;
+    padding: 35px 25px;
+    text-align: center;
+    color: #542b56;
+    position: relative;
+}
+
+.top-label {
+    color: #a46a91;
+    font-size: 13px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.flower {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.card h1 {
+    font-size: clamp(42px, 9vw, 72px);
+    color: #b34e8b;
+    text-shadow: 2px 3px 0 #f5bfd9;
+    margin: 12px 0;
+}
+
+.card h2 {
+    font-size: clamp(25px, 5vw, 38px);
+    color: #8b4c81;
+    margin-bottom: 20px;
+}
+
+.cake {
+    font-size: 85px;
+    margin: 15px 0;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.wish {
+    max-width: 480px;
+    margin: 20px auto;
+    color: #704b70;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.divider {
+    width: 100px;
+    height: 2px;
+    background: #d6a35e;
+    margin: 22px auto;
+}
+
+.signature {
+    color: #b34e8b;
+    font-size: 23px;
+    font-style: italic;
+}
+
+.replay {
+    margin-top: 25px;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #914b86;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.replay:hover {
+    background: #63336f;
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 9px;
+    height: 15px;
+    z-index: 10;
+    animation: fall 4s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(800deg);
+        opacity: 0;
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: scale(.6) rotate(-5deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+@media(max-width: 480px) {
+    .card-inner {
+        padding: 28px 15px;
+    }
+
+    .wish {
+        font-size: 16px;
+    }
+
+    .balloon {
+        width: 45px;
+        height: 65px;
+    }
+
+    .balloon::after {
+        left: 22px;
+        top: 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+
+    <div class="stars"></div>
+
+    <div class="balloon-area">
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+    </div>
+
+    <!-- Welcome Screen -->
+
+    <div class="welcome" id="welcome">
+
+        <div class="sparkle">✨ 🎆 ✨</div>
+
+        <div class="small-title">
+            A NEW YEAR SURPRISE FOR YOU
+        </div>
+
+        <h1>Something Magical<br>Is Waiting...</h1>
+
+        <p>
+            A beautiful new beginning<br>
+            and a special surprise just for you.
+        </p>
+
+        <button class="open-btn" onclick="openSurprise()">
+            Open My Surprise ✨
+        </button>
+
+    </div>
+
+    <!-- New Year Card -->
+
+    <div class="card" id="newYearCard">
+
+        <div class="card-inner">
+
+            <div class="top-label">
+                A NEW BEGINNING
+            </div>
+
+            <div class="flower">
+                ✨ 🎆 ✨
+            </div>
+
+            <p style="font-size:20px;">
+                This Special Celebration Is For
+            </p>
+
+            <h1 id="personName">
+                Nadia
+            </h1>
+
+            <h2>Happy New Year 2027! 🎉</h2>
+
+            <div class="cake">
+                🎆
+            </div>
+
+            <div class="divider"></div>
+
+            <p class="wish">
+                May this New Year bring you endless
+                happiness, peace and success.
+
+                May your dreams come true, your heart
+                stay full of hope, and every day bring
+                you beautiful new opportunities.
+
+                Wishing you a year filled with love,
+                laughter, blessings and unforgettable
+                memories. 💖
+            </p>
+
+            <div class="divider"></div>
+
+            <p class="signature">
+                Cheers to New Beginnings! 🥂
+            </p>
+
+            <div class="flower">
+                🌟 💗 🌟
+            </div>
+
+            <button class="replay" onclick="replayCard()">
+                Replay Surprise ↻
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const birthdayName = "Nadia";
+
+function openSurprise() {
+
+    document.getElementById("personName").textContent = birthdayName;
+
+    document.getElementById("welcome").style.display = "none";
+
+    document.getElementById("newYearCard").style.display = "block";
+
+    createConfetti();
+}
+
+function replayCard() {
+
+    document.getElementById("newYearCard").style.display = "none";
+
+    document.getElementById("welcome").style.display = "block";
+}
+
+function createConfetti() {
+
+    const colors = [
+        "#ff79b0",
+        "#ffd477",
+        "#b58aff",
+        "#75dcd5",
+        "#ffffff"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+
+        piece.style.backgroundColor =
+        colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.animationDelay =
+        Math.random() * 2 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(function() {
+            piece.remove();
+        }, 6000);
+    }
+}
+
+</script>
+
+</body>
+</html>
